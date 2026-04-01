@@ -1,0 +1,31 @@
+jetson_id: "jetson-demo-01"
+room_id: "room-alpha"
+demo_mode: true
+turn_timeout_ms: 30000
+signal_url: "wss://main.example.com/jetson"
+heartbeat_interval_ms: 5000
+reconnect_initial_ms: 1000
+reconnect_max_ms: 16000
+ice_servers:
+  - "stun:stun.l.google.com:19302"
+robot_streams:
+  - id: "robot_1"
+    kind: "rtsp"
+    uri: "rtsp://192.168.10.11:8554/front"
+  - id: "robot_2"
+    kind: "rtsp"
+    uri: "rtsp://192.168.10.12:8554/front"
+  - id: "robot_3"
+    kind: "rtsp"
+    uri: "rtsp://192.168.10.13:8554/front"
+  - id: "robot_4"
+    kind: "rtsp"
+    uri: "rtsp://192.168.10.14:8554/front"
+  - id: "jetson_local"
+    kind: "test"
+    uri: "videotestsrc"
+ros2:
+  command_topic: "/gunbound/robot_commands"
+  match_state_topic: "/gunbound/match_state"
+  telemetry_topic: "/gunbound/telemetry"
+  referee_topic: "/gunbound/referee_hit"

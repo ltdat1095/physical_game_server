@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jetson Game Server Demo</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Jetson game server demo</p>
+        <h1>Browser client for mock signaling and control flow</h1>
+        <p class="lede">
+          A minimal static client that previews session state, data-channel traffic, camera selection, and a placeholder video surface.
+        </p>
+      </div>
+      <div class="status-card">
+        <div class="status-label">Session</div>
+        <div id="sessionState" class="status-value">idle</div>
+        <div id="transportState" class="status-meta">mock transport disconnected</div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel video-panel">
+        <div class="panel-header">
+          <h2>Video</h2>
+          <span class="chip">placeholder</span>
+        </div>
+        <div class="video-frame">
+          <video id="video" playsinline autoplay muted></video>
+          <div class="video-overlay">
+            <div class="overlay-title">Video placeholder</div>
+            <div class="overlay-copy">Replace this surface with WebRTC egress when the Jetson peer is wired up.</div>
+          </div>
+        </div>
+        <div class="controls-row">
+          <label class="field">
+            <span>Camera</span>
+            <select id="cameraSelect"></select>
+          </label>
+          <button id="refreshCameras" class="button secondary" type="button">Refresh cameras</button>
+          <button id="connectButton" class="button" type="button">Connect mock session</button>
+        </div>
+      </section>
+
+      <aside class="stack">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Controls</h2>
+            <span class="chip">data channel</span>
+          </div>
+          <div class="button-grid">
+            <button class="button action" data-action="move-left" type="button">Move left</button>
+            <button class="button action" data-action="move-right" type="button">Move right</button>
+            <button class="button action" data-action="fire" type="button">Fire</button>
+            <button class="button action" data-action="boost" type="button">Boost</button>
+            <button class="button action" data-action="end-turn" type="button">End turn</button>
+            <button class="button action" data-action="ping" type="button">Ping</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Session State</h2>
+            <span class="chip">timeline</span>
+          </div>
+          <div id="stateList" class="log"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Message Log</h2>
+            <span class="chip">json</span>
+          </div>
+          <div id="messageLog" class="log log-messages"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+
